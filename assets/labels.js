@@ -53,7 +53,7 @@
 
   function label(it) {
     var x = it.p;
-    var url = O.url + '#' + x.n;
+    var url = O.url + '#' + x.n + '-' + it.k;   // номер деталі + номер штуки
     var fs = Math.max(2.4, Math.min(4.2, S.h / 11)); // розмір шрифту, мм
     return '<div class="cap" style="font-size:' + fs + 'mm">' + esc(x.name) + ' ' + (x.qty || 1) + ' шт. (' + it.k + '/' + it.t + ' шт.)</div>' +
       '<div class="mat" style="font-size:' + (fs * 0.82) + 'mm">' + esc(x.mat) + '</div>' +
