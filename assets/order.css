@@ -1,0 +1,29 @@
+:root{--bg:#f4f2ee;--card:#fff;--ink:#1f2328;--mute:#6b6f76;--line:#e3e0da;--acc:#e8711a;--acc-soft:#fdf0e6}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+header{padding:8px 2px 14px}
+header .order{font-size:13px;color:var(--mute);letter-spacing:.02em}
+header h1{margin:2px 0 0;font-size:22px}
+header .size{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.part-head{display:flex;gap:12px;align-items:center;padding:16px 16px 6px}
+.num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center}
+.part-head h2{margin:0;font-size:21px;line-height:1.2}
+.part-head .mat{color:var(--mute);font-size:15px}
+.props{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:8px 16px 14px;font-size:15px}
+.props dt{color:var(--mute)}
+.props dd{margin:0;font-weight:600}
+.pic{display:block;width:100%;background:#fff;border-top:1px solid var(--line)}
+.sec{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:22px 4px 8px}
+.list a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.list a:first-child{border-top:0}
+.list a.on{background:var(--acc-soft)}
+.list .n{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.list a.on .n{background:var(--acc);color:#fff}
+.list .t{flex:1;min-width:0}
+.list .t b{display:block;font-weight:600}
+.list .t span{color:var(--mute);font-size:13px}
+.list img{flex:none;width:64px;height:48px;object-fit:contain;border-radius:6px;background:#fff}
+.empty{padding:40px 16px;text-align:center;color:var(--mute)}
+footer{color:var(--mute);font-size:12px;text-align:center;padding:10px 0 30px}
