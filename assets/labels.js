@@ -26,7 +26,7 @@
     h += '<option value="custom"' + (S.preset === 'custom' ? ' selected' : '') + '>Свій розмір…</option></select></label>';
     FIELDS.forEach(function (f) { h += '<label>' + f[1] + '<input type="number" step="0.1" data-k="' + f[0] + '" value="' + S[f[0]] + '"></label>'; });
     h += '<label>Почати з наліпки №<input type="number" min="1" data-k="start" value="' + S.start + '"></label>';
-    h += '<label>Копій кожної<input type="number" min="1" data-k="copies" value="' + S.copies + '"></label>';
+    h += '<label>Додатково копій<input type="number" min="1" data-k="copies" value="' + S.copies + '"></label>';
     h += '<label>Зсув друку X, мм<input type="number" step="0.1" data-k="dx" value="' + S.dx + '"></label>';
     h += '<label>Зсув друку Y, мм<input type="number" step="0.1" data-k="dy" value="' + S.dy + '"></label>';
     h += '<label class="chk"><input type="checkbox" id="borders"' + (S.borders ? ' checked' : '') + '>Контур наліпок на екрані</label>';
@@ -54,12 +54,12 @@
   function label(x) {
     var url = O.url + '#' + x.n;
     var fs = Math.max(2.4, Math.min(4.2, S.h / 11)); // розмір шрифту, мм
-    return '<div class="cap" style="font-size:' + fs + 'mm">' + esc(x.name) + '</div>' +
+    return '<div class="cap" style="font-size:' + fs + 'mm">' + esc(x.name) + ' (' + (x.qty || 1) + ' шт)</div>' +
       '<div class="mat" style="font-size:' + (fs * 0.82) + 'mm">' + esc(x.mat) + '</div>' +
       '<div class="row"><div class="qr">' + QR.svg(url) + '</div><div class="info" style="font-size:' + (fs * 0.72) + 'mm">' +
       '<div class="no" style="font-size:' + (fs * 0.95) + 'mm">№ ' + x.n + ' з ' + O.parts.length + '</div>' +
       '<div class="sm">' + esc(x.dims) + '</div>' +
-      '<div class="sm">' + esc(O.product) + '</div>' +
+      '<div class="sm">' + esc(O.product) + ' (' + (O.qty || 1) + ' шт)</div>' +
       '<div class="sm">' + esc(O.order) + '</div></div></div>';
   }
 
@@ -68,7 +68,8 @@
     if (!O) { box.innerHTML = '<p style="text-align:center">Дані замовлення не знайдено.</p>'; return; }
     var items = [];
     for (var i = 1; i < (S.start || 1); i++) items.push(null);
-    O.parts.forEach(function (x) { for (var c = 0; c < Math.max(1, S.copies | 0); c++) items.push(x); });
+    // наліпка на кожну фізичну деталь: кількість у виробі × кількість виробів × «копій кожної»
+    O.parts.forEach(function (x) { var k = (x.qty || 1) * (O.qty || 1) * Math.max(1, S.copies | 0); for (var c = 0; c < k; c++) items.push(x); });
     var per = Math.max(1, (S.cols | 0) * (S.rows | 0)), h = '';
     for (var s = 0; s < items.length; s += per) {
       h += '<div class="sheet' + (S.borders ? ' borders' : '') + '">';

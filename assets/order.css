@@ -28,3 +28,4 @@ header .size{color:var(--mute);font-size:14px}
 .list img{flex:none;width:56px;height:56px;object-fit:cover;border-radius:6px;background:#fff}
 .empty{padding:40px 16px;text-align:center;color:var(--mute)}
 footer{color:var(--mute);font-size:12px;text-align:center;padding:10px 0 30px}
+header h1 .q,.part-head h2 .q{font-size:15px;font-weight:600;color:var(--acc);margin-left:4px;white-space:nowrap}
