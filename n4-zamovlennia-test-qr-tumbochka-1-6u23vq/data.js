@@ -5,6 +5,7 @@
   "date": "28.11.2026",
   "url": "https://yruliay1006-ops.github.io/zamovlennya/n4-zamovlennia-test-qr-tumbochka-1-6u23vq/",
   "overview": "img/overview.png",
+  "imgAspect": 0.94,
   "parts": [
     {"n": 1, "name": "Боковина права", "mat": "ДСП 18 Білий", "dims": "732 × 520 × 18", "pos": "вертикальна (бічна), справа, на всю висоту, на всю глибину", "img": "img/d1.png"},
     {"n": 2, "name": "Боковина ліва", "mat": "ДСП 18 Білий", "dims": "732 × 520 × 18", "pos": "вертикальна (бічна), зліва, на всю висоту, на всю глибину", "img": "img/d2.png"},

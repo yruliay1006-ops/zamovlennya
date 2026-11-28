@@ -5,6 +5,7 @@
   if (!O) { app.innerHTML = '<div class="empty">Дані замовлення не знайдено.</div>'; return; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   document.title = O.product + ' — ' + O.order;
+  var AR = O.imgAspect ? ' style="aspect-ratio:' + O.imgAspect + '"' : '';
 
   function render() {
     var n = parseInt((location.hash || '').replace(/[^0-9]/g, ''), 10), p = null;
@@ -17,9 +18,9 @@
         '<dt>Розмір</dt><dd>' + esc(p.dims) + ' мм</dd>' +
         (p.edge ? '<dt>Кромка</dt><dd>' + esc(p.edge) + '</dd>' : '') +
         '<dt>Де у виробі</dt><dd>' + esc(p.pos) + '</dd></dl>' +
-        (p.img ? '<img class="pic" src="' + esc(p.img) + '" alt="Розташування деталі у виробі">' : '') + '</div>';
+        (p.img ? '<img class="pic"' + AR + ' src="' + esc(p.img) + '" alt="Розташування деталі у виробі">' : '') + '</div>';
     } else if (O.overview) {
-      h += '<div class="card"><img class="pic" style="border-top:0" src="' + esc(O.overview) + '" alt="Виріб"></div>';
+      h += '<div class="card"><img class="pic top"' + AR + ' src="' + esc(O.overview) + '" alt="Виріб"></div>';
     }
     h += '<div class="sec">Усі деталі виробу (' + O.parts.length + ')</div><div class="card list">';
     O.parts.forEach(function (x) {
