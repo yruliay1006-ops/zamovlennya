@@ -51,10 +51,11 @@
     p.querySelector('#print').onclick = function () { window.print(); };
   }
 
-  function label(x) {
+  function label(it) {
+    var x = it.p;
     var url = O.url + '#' + x.n;
     var fs = Math.max(2.4, Math.min(4.2, S.h / 11)); // розмір шрифту, мм
-    return '<div class="cap" style="font-size:' + fs + 'mm">' + esc(x.name) + ' (' + (x.qty || 1) + ' шт)</div>' +
+    return '<div class="cap" style="font-size:' + fs + 'mm">' + esc(x.name) + ' ' + (x.qty || 1) + ' шт. (' + it.k + '/' + it.t + ' шт.)</div>' +
       '<div class="mat" style="font-size:' + (fs * 0.82) + 'mm">' + esc(x.mat) + '</div>' +
       '<div class="row"><div class="qr">' + QR.svg(url) + '</div><div class="info" style="font-size:' + (fs * 0.72) + 'mm">' +
       '<div class="no" style="font-size:' + (fs * 0.95) + 'mm">№ ' + x.n + ' з ' + O.parts.length + '</div>' +
@@ -69,7 +70,10 @@
     var items = [];
     for (var i = 1; i < (S.start || 1); i++) items.push(null);
     // наліпка на кожну фізичну деталь: кількість у виробі × кількість виробів × «копій кожної»
-    O.parts.forEach(function (x) { var k = (x.qty || 1) * (O.qty || 1) * Math.max(1, S.copies | 0); for (var c = 0; c < k; c++) items.push(x); });
+    O.parts.forEach(function (x) {
+      var t = (x.qty || 1) * (O.qty || 1);   // усього таких деталей на всі вироби
+      for (var k = 1; k <= t; k++) for (var c = 0; c < Math.max(1, S.copies | 0); c++) items.push({ p: x, k: k, t: t });
+    });
     var per = Math.max(1, (S.cols | 0) * (S.rows | 0)), h = '';
     for (var s = 0; s < items.length; s += per) {
       h += '<div class="sheet' + (S.borders ? ' borders' : '') + '">';
