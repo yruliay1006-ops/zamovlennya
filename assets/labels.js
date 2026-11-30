@@ -20,7 +20,7 @@
   function save() { try { var c = JSON.parse(JSON.stringify(S)); delete c.start; delete c.copies; localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} }
 
   function panel() {
-    var h = '<h1>' + (O && O.mode === 'product' ? 'Штрихкод на виріб: ' : 'Етикетки: ') + esc(O ? O.product + ' — ' + O.order : '') + '</h1>';
+    var h = '<h1>' + (O && O.mode === 'product' ? 'QR-етикетки на виріб: ' : 'Етикетки: ') + esc(O ? O.product + ' — ' + O.order : '') + '</h1>';
     h += '<label>Формат наліпок<select id="preset">';
     Object.keys(PRESETS).forEach(function (k) { h += '<option value="' + k + '"' + (S.preset === k ? ' selected' : '') + '>' + PRESETS[k].t + '</option>'; });
     h += '<option value="custom"' + (S.preset === 'custom' ? ' selected' : '') + '>Свій розмір…</option></select></label>';
