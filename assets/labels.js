@@ -20,7 +20,7 @@
   function save() { try { var c = JSON.parse(JSON.stringify(S)); delete c.start; delete c.copies; localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} }
 
   function panel() {
-    var h = '<h1>Етикетки: ' + esc(O ? O.product + ' — ' + O.order : '') + '</h1>';
+    var h = '<h1>' + (O && O.mode === 'product' ? 'Штрихкод на виріб: ' : 'Етикетки: ') + esc(O ? O.product + ' — ' + O.order : '') + '</h1>';
     h += '<label>Формат наліпок<select id="preset">';
     Object.keys(PRESETS).forEach(function (k) { h += '<option value="' + k + '"' + (S.preset === k ? ' selected' : '') + '>' + PRESETS[k].t + '</option>'; });
     h += '<option value="custom"' + (S.preset === 'custom' ? ' selected' : '') + '>Свій розмір…</option></select></label>';
@@ -52,6 +52,7 @@
   }
 
   function label(it) {
+    if (it.prod) return plabel(it);
     var x = it.p;
     var url = O.url + '#' + x.n + '-' + it.k;   // номер деталі + номер штуки
     var fs = Math.max(2.4, Math.min(4.2, S.h / 11)); // розмір шрифту, мм
@@ -64,13 +65,30 @@
       '<div class="sm">' + esc(O.order) + '</div></div></div>';
   }
 
+  // наліпка «Штрихкод на виріб»: один QR на весь виріб
+  function plabel(it) {
+    var fs = Math.max(2.4, Math.min(4.2, S.h / 11)), tot = 0;
+    O.parts.forEach(function (x) { tot += x.qty || 1; });
+    return '<div class="cap" style="font-size:' + fs + 'mm">' + esc(O.product) + ' (' + it.k + '/' + it.t + ' шт.)</div>' +
+      '<div class="mat" style="font-size:' + (fs * 0.82) + 'mm">' + esc(O.order) + '</div>' +
+      '<div class="row"><div class="qr">' + QR.svg(O.url) + '</div><div class="info" style="font-size:' + (fs * 0.72) + 'mm">' +
+      '<div class="no" style="font-size:' + (fs * 0.95) + 'mm">Деталей: ' + tot + ' шт.</div>' +
+      '<div class="sm">Позицій: ' + O.parts.length + '</div>' +
+      (O.size ? '<div class="sm">' + esc(O.size) + ' мм</div>' : '') +
+      '<div class="sm">' + esc(O.date || '') + '</div></div></div>';
+  }
+
   function draw() {
     var box = document.getElementById('sheets');
     if (!O) { box.innerHTML = '<p style="text-align:center">Дані замовлення не знайдено.</p>'; return; }
     var items = [];
     for (var i = 1; i < (S.start || 1); i++) items.push(null);
     // наліпка на кожну фізичну деталь: кількість у виробі × кількість виробів × «копій кожної»
-    O.parts.forEach(function (x) {
+    if (O.mode === 'product') {
+      // одна наліпка на кожен виріб
+      var pt = O.qty || 1;
+      for (var pk = 1; pk <= pt; pk++) for (var pc = 0; pc < Math.max(1, S.copies | 0); pc++) items.push({ prod: true, k: pk, t: pt });
+    } else O.parts.forEach(function (x) {
       var t = (x.qty || 1) * (O.qty || 1);   // усього таких деталей на всі вироби
       for (var k = 1; k <= t; k++) for (var c = 0; c < Math.max(1, S.copies | 0); c++) items.push({ p: x, k: k, t: t });
     });

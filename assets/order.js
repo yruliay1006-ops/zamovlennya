@@ -15,8 +15,8 @@
     O.parts.forEach(function (x) { if (x.n === n) p = x; });
     var h = '<header><div class="order">' + esc(O.order) + '</div><h1>' + esc(O.product) + ' <span class="q">' + sht(O.qty || 1) + '</span></h1>' +
       (O.size ? '<div class="size">Габарит: ' + esc(O.size) + ' мм</div>' : '') + '</header>';
-    if (p) {
-      h += '<div class="card"><div class="part-head"><div class="num">' + p.n + '</div><div><h2>' + esc(p.name) + ' <span class="q">' + sht(p.qty || 1) + '</span></h2>' +
+    function card(p, k) {
+      return '<div class="card"><div class="part-head"><div class="num">' + p.n + '</div><div><h2>' + esc(p.name) + ' <span class="q">' + sht(p.qty || 1) + '</span></h2>' +
         '<div class="mat">' + esc(p.mat) + '</div></div></div><dl class="props">' +
         '<dt>Розмір</dt><dd>' + esc(p.dims) + ' мм</dd>' +
         '<dt>У виробі</dt><dd>' + sht(p.qty || 1) + '</dd>' +
@@ -25,9 +25,22 @@
         (k ? '<dt>Ця деталь</dt><dd class="hl">' + k + '/' + sht((p.qty || 1) * (O.qty || 1)) + '</dd>' : '') +
         (p.edge ? '<dt>Кромка</dt><dd>' + esc(p.edge) + '</dd>' : '') +
         '<dt>Де у виробі</dt><dd>' + esc(p.pos) + '</dd></dl>' +
-        (p.img ? '<img class="pic"' + AR + ' src="' + esc(p.img) + '" alt="Розташування деталі у виробі">' : '') + '</div>';
+        (p.img ? '<img class="pic"' + AR + ' src="' + esc(p.img) + '" alt="Розташування деталі у виробі" loading="lazy">' : '') + '</div>';
+    }
+    if (p) {
+      h += card(p, k);
     } else if (O.overview) {
       h += '<div class="card"><img class="pic top"' + AR + ' src="' + esc(O.overview) + '" alt="Виріб"></div>';
+    }
+    if (O.mode === 'product' && !p) {
+      // QR на весь виріб: одразу всі деталі з картинками
+      var tot = 0;
+      O.parts.forEach(function (x) { tot += (x.qty || 1) * (O.qty || 1); });
+      h += '<div class="sec">Деталі виробу: ' + O.parts.length + ' позицій, ' + sht(tot) + ' на всі вироби</div>';
+      O.parts.forEach(function (x) { h += card(x, 0); });
+      h += '<footer>' + esc(O.date || '') + '</footer>';
+      app.innerHTML = h;
+      return;
     }
     h += '<div class="sec">Усі деталі виробу (' + O.parts.length + ')</div><div class="card list">';
     O.parts.forEach(function (x) {

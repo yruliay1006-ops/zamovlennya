@@ -15,7 +15,7 @@ header .size{color:var(--mute);font-size:14px}
 .props{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:8px 16px 14px;font-size:15px}
 .props dt{color:var(--mute)}
 .props dd{margin:0;font-weight:600}
-.pic{display:block;width:100%;background:#fff;border-top:1px solid var(--line);object-fit:cover;object-position:center}
+.pic{display:block;width:100%;background:#fff;border-top:1px solid var(--line);object-fit:contain;object-position:center}
 .pic.top{border-top:0}
 .sec{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:22px 4px 8px}
 .list a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);color:inherit;text-decoration:none}
