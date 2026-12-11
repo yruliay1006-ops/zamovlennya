@@ -72,7 +72,7 @@
     return '<div class="cap" style="font-size:' + fs + 'mm">' + esc(O.product) + ' (' + it.k + '/' + it.t + ' шт.)</div>' +
       '<div class="mat" style="font-size:' + (fs * 0.82) + 'mm">' + esc(O.order) + '</div>' +
       '<div class="row"><div class="qr">' + QR.svg(O.url) + '</div><div class="info" style="font-size:' + (fs * 0.72) + 'mm">' +
-      '<div class="no" style="font-size:' + (fs * 0.95) + 'mm">Деталей: ' + tot + ' шт.</div>' +
+      '<div class="no" style="font-size:' + (fs * 0.95) + 'mm">' + (O.kind === 'assembly' ? 'Виробів: ' : 'Деталей: ') + tot + ' шт.</div>' +
       '<div class="sm">Позицій: ' + O.parts.length + '</div>' +
       (O.size ? '<div class="sm">' + esc(O.size) + ' мм</div>' : '') +
       '<div class="sm">' + esc(O.date || '') + '</div></div></div>';
